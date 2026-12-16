@@ -25,13 +25,12 @@ function cd_upwards_search --description 'Switches to the lowest directory which
         return 1
     end
     set --function new_dir $(path dirname $(pwd))
-    if not string match --quiet --entire -- $s $new_dir
-        echo "The path above ($new_dir) doesn't contain $s, do nothing." >&2
-        return 1
-    end
-
-    # this can't fail because the last 2 checks guarantee that it will be found
     while not string match --quiet --entire -- $s $(path basename $new_dir)
+        # If I already arrived at / there is probably nothing above it :)
+        if test "$new_dir" = /
+            echo "No directory above $(pwd) matches $s, do nothing." >&2
+            return 1
+        end
         set --function new_dir $(path dirname $new_dir)
     end
 
