@@ -4,6 +4,11 @@ function cd_upwards_search --description 'Switches to the lowest directory which
         return 1
     end
 
+    if test "$(count $argv)" -gt 1
+        echo "Too many arguments passed ($(count $argv)), expected exactly 1, do nothing." >&2
+        return 1
+    end
+
     if string match --quiet --entire --regex -- / $s
         echo "Argument $s contains '/', abort." >&2
         return 1
