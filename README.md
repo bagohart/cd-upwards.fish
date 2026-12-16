@@ -5,6 +5,14 @@ A fish shell plugin to cd upwards
 Assume your current working directory is `~/foo/bar/more/sub/paths/are/always/fantastic/` and you want to go up to `more`.
 Type `cd_upwards_search more` or just a substring of `more`, e.g. `cd_upwards_search or`.
 
+Globs work:
+```fish
+$ cd ~
+$ cd_upwards_search "h*m" # don't forget the quotes ("")
+$ pwd
+/home
+```
+
 ## Requirements
 Needs fish `v.3.5` or newer because it uses [the new `path` builtin](https://fishshell.com/docs/current/cmds/path.html).
 
