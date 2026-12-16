@@ -14,6 +14,12 @@ function cd_upwards_search --description 'Switches to the lowest directory which
         return 1
     end
 
+    # matching "h*me" using globs is allowed and useful, but "**" matches everything and is likely unintentional
+    if string match --quiet --regex -- '^\*+$' $s
+        echo "Argument $s consists only of '*', which matches everything, do nothing." >&2
+        return 1
+    end
+
     if string match --quiet --entire --regex -- / $s
         echo "Argument $s contains '/', abort." >&2
         return 1
